@@ -1,0 +1,33 @@
+name: PlayerClaims
+prefix: Claims
+version: "${version}"
+main: info.xcharlottex.playerclaims.PlayerClaims
+api-version: "26.3"
+author: xCh4rL0ttEx
+website: https://xcharlottex.info
+description: Claim land by its corners and keep it safe
+libraries:
+  - org.jetbrains.kotlin:kotlin-stdlib:${kotlin}
+commands:
+  claim:
+    description: Claim land, or see whose land this is
+    usage: /claim [help]
+    permission: claims.use
+  unclaim:
+    description: Remove the claim you're standing in
+    usage: /unclaim
+    permission: claims.use
+  claims:
+    description: Open your claims menu
+    usage: /claims [player|reload]
+    permission: claims.use
+permissions:
+  claims.use:
+    description: Claim land and manage your own claims
+    default: true
+  claims.unlimited:
+    description: Claim as much land as you like
+    default: op
+  claims.admin:
+    description: See and change anyone's claims, turn on /claim bypass, and reload
+    default: op

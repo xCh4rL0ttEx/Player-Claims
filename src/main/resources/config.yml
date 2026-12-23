@@ -1,0 +1,80 @@
+# What players hold to pick corners. Right-click one corner, then the opposite one
+tool: golden_shovel
+
+# Claims each player can have, and how many blocks they can cover altogether (2500 is 50 x 50)
+# Give more with the permissions claims.limit.<number> and claims.blocks.<number>, like claims.blocks.10000
+max-claims: 5
+max-blocks: 2500
+
+# The shortest a side can be
+min-size: 5
+
+# How wide /claim around is
+around-size: 15
+
+# Seconds to show the edges of a claim for
+show-seconds: 15
+
+# Say whose claim it is above the hotbar when walking in and out
+enter-messages: true
+
+# What's allowed in new claims. Owners can change these for their own claims in /claims
+new-claims:
+  pvp: false
+  explosions: false
+  fire: false
+  mob-damage: false
+  monsters: true
+  visitors: false
+
+# Worlds nobody can claim in, like [world_nether, world_the_end]
+disabled-worlds: []
+
+# Colours look like <gray>, <white>, <bold> or <#9ca3af>
+prefix: "<dark_gray>[</dark_gray><white>Claims</white><dark_gray>]</dark_gray>"
+menu-title: "Claims"
+
+# You can use: <player> <claim> <size> <blocks> <left> <min> <max> <tool> <trust>
+messages:
+  start: "Nobody has claimed this. Right-click two corners with a <white><tool></white>, or type <white>/claim around</white>. Blocks left: <white><left></white>"
+  info: "This is <white><claim></white>, <white><player></white>'s claim. It's <white><size></white>."
+  help: "Right-click two corners with a <white><tool></white> to claim land.<newline><white>/claim corner</white> use where you're standing as a corner<newline><white>/claim around [size]</white> claim a square around you<newline><white>/claim trust <gray>|</gray> untrust</white> let someone use your claim<newline><white>/claim name <gray>|</gray> show <gray>|</gray> home</white> rename it, see its edges, or go home<newline><white>/unclaim</white> remove the claim you're in<newline><white>/claims</white> see and change all of yours"
+  first-corner: "First corner set. Now right-click the opposite corner."
+  moving-corner: "Moving a corner of <white><claim></white>. Right-click where it should go."
+  claimed: "Claimed <white><size></white> as <white><claim></white>. Blocks left: <white><left></white>"
+  resized: "<white><claim></white> is now <white><size></white>. Blocks left: <white><left></white>"
+  cancelled: "Corner forgotten."
+  nothing-to-cancel: "You haven't picked a corner."
+  already-yours: "This is already in <white><claim></white> (<white><size></white>). Right-click one of its corners to resize it."
+  taken: "This is <white><player></white>'s claim."
+  too-far: "That's too far away. Get closer, or stand on it and type <white>/claim corner</white>."
+  too-small: "That's <white><size></white>. Each side needs to be at least <white><min></white>."
+  too-big: "That's <white><size></white>. The longest a side can be is <white><max></white>."
+  too-many: "You can only have <white><max></white> claims. Remove one with /unclaim first."
+  not-enough-blocks: "That's <white><size></white>, which is <white><blocks></white> blocks. You have <white><left></white> left."
+  overlaps: "That goes over <white><player></white>'s claim, so it's showing you its edges."
+  disabled-world: "You can't claim land in this world."
+  not-claimed: "You're not standing in a claim."
+  not-yours: "This is <white><player></white>'s claim, so you can't change it."
+  trusted: "<white><player></white> can now use <white><trust></white> in <white><claim></white>."
+  untrusted: "<white><player></white> isn't trusted in <white><claim></white> any more."
+  not-trusted: "<white><player></white> isn't trusted here."
+  trust-owner: "They own this claim already."
+  trust-help: "Stand in your claim and type <white>/claim trust \\<player> [use|chests|build]</white> or <white>/claim untrust \\<player></white>."
+  renamed: "Renamed to <white><claim></white>."
+  bad-name: "Claim names can only use letters, numbers, - and _, up to 16 long."
+  name-used: "You already have a claim called <white><claim></white>."
+  confirm-remove: "This will remove <white><claim></white> (<white><size></white>). Type <white>/unclaim</white> again to do it."
+  removed: "<white><claim></white> removed. Anyone can build there now."
+  no-claims: "You don't have any claims yet. Right-click two corners with a <white><tool></white>."
+  no-claim: "You don't have a claim called <white><claim></white>."
+  no-home: "You don't have a home in your claims. Stand in one and use /sethome (needs Player Homes)."
+  no-player: "No player found called <white><player></white>."
+  protected: "<gray>This is <white><player></white>'s claim</gray>"
+  no-pvp: "<gray>PvP is off here</gray>"
+  entered: "<gray><white><player></white>'s claim</gray>"
+  left: "<gray>Leaving <white><player></white>'s claim</gray>"
+  bypass-on: "You can now build in anyone's claim. Type <white>/claim bypass</white> again to stop."
+  bypass-off: "Claims protect against you again."
+  players-only: "Only players can do that."
+  reloaded: "Config reloaded."
