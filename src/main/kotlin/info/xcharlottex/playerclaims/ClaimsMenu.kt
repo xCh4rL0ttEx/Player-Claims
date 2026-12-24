@@ -120,7 +120,7 @@ internal class ClaimMenu(plugin: PlayerClaims, viewer: Player, private val claim
 
         Flag.entries.forEachIndexed { i, flag ->
             val on = claim.on(flag)
-            put(if (i < 3) 10 + i else 11 + i, item(flag.icon, flag.title, line(flag.about),
+            put(if (i < 3) 10 + i else 11 + i, item(icon(flag), flag.title, line(flag.about),
                 line(if (on) "On" else "Off", if (on) NamedTextColor.GREEN else NamedTextColor.RED),
                 line("Click to turn ${if (on) "off" else "on"}", NamedTextColor.DARK_GRAY))) {
                 change { claim.toggle(flag) }
@@ -156,6 +156,15 @@ internal class ClaimMenu(plugin: PlayerClaims, viewer: Player, private val claim
             line(if (sure) "Click again to remove it" else "Click to remove", if (sure) NamedTextColor.RED else NamedTextColor.DARK_GRAY))) {
             if (sure) remove() else ask(claim)
         }
+    }
+
+    private fun icon(flag: Flag) = when (flag) {
+        Flag.PVP -> Material.IRON_SWORD
+        Flag.EXPLOSIONS -> Material.TNT
+        Flag.FIRE -> Material.FLINT_AND_STEEL
+        Flag.MOB_DAMAGE -> Material.ENDER_PEARL
+        Flag.MONSTERS -> Material.ZOMBIE_HEAD
+        Flag.VISITORS -> Material.OAK_DOOR
     }
 
     private fun ask(about: Any) {

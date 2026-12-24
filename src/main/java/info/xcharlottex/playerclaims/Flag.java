@@ -1,24 +1,20 @@
 package info.xcharlottex.playerclaims;
 
-import org.bukkit.Material;
-
 import java.util.Locale;
 
 /** Things the owner can turn on or off for a claim. */
 enum Flag {
-    PVP(Material.IRON_SWORD, "PvP", "Players can hurt each other here"),
-    EXPLOSIONS(Material.TNT, "Explosions", "Creepers and TNT can break things"),
-    FIRE(Material.FLINT_AND_STEEL, "Fire spread", "Fire can spread and burn blocks"),
-    MOB_DAMAGE(Material.ENDER_PEARL, "Mob damage", "Endermen and other mobs can change blocks"),
-    MONSTERS(Material.ZOMBIE_HEAD, "Monsters", "Monsters can spawn here"),
-    VISITORS(Material.OAK_DOOR, "Visitors", "Anyone can use doors and buttons");
+    PVP("PvP", "Players can hurt each other here"),
+    EXPLOSIONS("Explosions", "Creepers and TNT can break things"),
+    FIRE("Fire spread", "Fire can spread and burn blocks"),
+    MOB_DAMAGE("Mob damage", "Endermen and other mobs can change blocks"),
+    MONSTERS("Monsters", "Monsters can spawn here"),
+    VISITORS("Visitors", "Anyone can use doors and buttons");
 
-    final Material icon;
     final String title;
     final String about;
 
-    Flag(Material icon, String title, String about) {
-        this.icon = icon;
+    Flag(String title, String about) {
         this.title = title;
         this.about = about;
     }
