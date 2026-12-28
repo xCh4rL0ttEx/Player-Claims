@@ -28,6 +28,7 @@ public final class PlayerClaims extends JavaPlugin implements Listener {
     private final ClaimMap claims = new ClaimMap();
     private final Set<UUID> bypassing = new HashSet<>();
     private final Map<UUID, Long> lastTold = new HashMap<>();
+    private final TeamsLink teams = new TeamsLink(this);
     private Settings settings;
     private ClaimStore store;
     private Outlines outlines;
@@ -37,7 +38,7 @@ public final class PlayerClaims extends JavaPlugin implements Listener {
     public void onEnable() {
         load();
         store = new ClaimStore(getDataFolder(), getLogger());
-        if (!store.load(claims)) {
+        if (!store.load(claims, settings.newTeam())) {
             store = null;
             getLogger().severe("Your claims couldn't be read, so nothing is protected. The files haven't been changed.");
             getServer().getPluginManager().disablePlugin(this);
@@ -86,6 +87,10 @@ public final class PlayerClaims extends JavaPlugin implements Listener {
         return corners;
     }
 
+    TeamsLink teams() {
+        return teams;
+    }
+
     Claim claimAt(Block block) {
         return claims.at(block.getWorld().getName(), block.getX(), block.getZ());
     }
@@ -96,7 +101,9 @@ public final class PlayerClaims extends JavaPlugin implements Listener {
 
     /** Whether a player can do something there. Nobody's land is always fine. */
     boolean can(Player player, Claim claim, Trust needed) {
-        return claim == null || claim.allows(player.getUniqueId(), needed) || bypassing.contains(player.getUniqueId());
+        UUID id = player.getUniqueId();
+        return claim == null || claim.allows(id, needed) || bypassing.contains(id)
+                || (claim.allowsTeam(needed) && teams.together(claim.owner, id));
     }
 
     /** The same, but says whose claim it is if they can't. */

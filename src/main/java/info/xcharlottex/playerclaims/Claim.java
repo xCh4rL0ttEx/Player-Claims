@@ -19,6 +19,8 @@ final class Claim {
     String ownerName;
     String name;
     Area area;
+    // what the owner's team can do, or null for nothing
+    Trust team;
     final Map<UUID, Friend> friends = new LinkedHashMap<>();
     final Set<Flag> flags = EnumSet.noneOf(Flag.class);
 
@@ -36,6 +38,11 @@ final class Claim {
         if (needed == Trust.USE && flags.contains(Flag.VISITORS)) return true;
         Friend friend = friends.get(player);
         return friend != null && friend.trust.compareTo(needed) >= 0;
+    }
+
+    /** What the owner's team can do here, once it's known they're in it. */
+    boolean allowsTeam(Trust needed) {
+        return team != null && team.compareTo(needed) >= 0;
     }
 
     boolean on(Flag flag) {

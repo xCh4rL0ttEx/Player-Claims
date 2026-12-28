@@ -127,9 +127,18 @@ internal class ClaimMenu(plugin: PlayerClaims, viewer: Player, private val claim
             }
         }
 
+        if (plugin.teams().installed()) {
+            val team = claim.team
+            val next = if (team == null) Trust.USE else Trust.entries.getOrNull(team.ordinal + 1)
+            put(13, item(Material.WHITE_BANNER, "Team", line("Your team can use ${team?.about ?: "nothing here"}"),
+                line("Click for ${next?.about ?: "nothing"}", NamedTextColor.DARK_GRAY))) {
+                change { claim.team = next }
+            }
+        }
+
         if (claim.friends.isEmpty()) {
             put(FRIENDS + 4, item(Material.PLAYER_HEAD, "Nobody trusted yet", line("Stand in the claim and type"),
-                line("/claim trust <player> [use|chests|build]", NamedTextColor.DARK_GRAY)))
+                line("/claim trust <player> [use|work|chests|build]", NamedTextColor.DARK_GRAY)))
         }
         claim.friends.entries.take(MOST_FRIENDS).forEachIndexed { i, (id, friend) ->
             val sure = confirming == id

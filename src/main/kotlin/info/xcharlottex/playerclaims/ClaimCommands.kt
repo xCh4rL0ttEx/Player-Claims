@@ -13,7 +13,7 @@ import java.util.UUID
 internal class ClaimCommands(private val plugin: PlayerClaims) : TabExecutor {
 
     private companion object {
-        val PARTS = listOf("corner", "around", "cancel", "trust", "untrust", "name", "show", "home", "help")
+        val PARTS = listOf("corner", "around", "cancel", "trust", "untrust", "team", "name", "show", "home", "help")
     }
 
     // so /unclaim has to be typed twice
@@ -46,6 +46,7 @@ internal class ClaimCommands(private val plugin: PlayerClaims) : TabExecutor {
             "cancel" -> say(player, if (plugin.corners().cancel(player)) "cancelled" else "nothing-to-cancel")
             "trust" -> trust(player, rest)
             "untrust" -> untrust(player, rest.firstOrNull())
+            "team" -> team(player, rest.firstOrNull())
             "name" -> rename(player, rest.firstOrNull())
             "show" -> here(player)?.let { plugin.outlines().show(player, it) }
             "home" -> home(player, rest.firstOrNull())
@@ -107,6 +108,15 @@ internal class ClaimCommands(private val plugin: PlayerClaims) : TabExecutor {
         say(player, "untrusted", unparsed("player", gone?.name() ?: name), unparsed("claim", claim.name))
     }
 
+    private fun team(player: Player, can: String?) {
+        val claim = mine(player) ?: return
+        val trust = Trust.read(can)
+        if (trust == null && !can.equals("none", ignoreCase = true)) return say(player, "team-help")
+        claim.team = trust
+        plugin.save()
+        say(player, "team-trusted", unparsed("trust", trust?.about ?: "nothing"), unparsed("claim", claim.name))
+    }
+
     private fun rename(player: Player, name: String?) {
         val claim = mine(player) ?: return
         if (!ClaimRules.validName(name)) return say(player, "bad-name")
@@ -162,6 +172,7 @@ internal class ClaimCommands(private val plugin: PlayerClaims) : TabExecutor {
                 args.size == 2 && args[0].equals("trust", true) -> players() - sender.name
                 args.size == 2 && args[0].equals("untrust", true) -> plugin.claimAt(sender.location)
                     ?.takeIf { plugin.canManage(sender, it) }?.friends?.values?.map { it.name() } ?: emptyList()
+                args.size == 2 && args[0].equals("team", true) -> Trust.entries.map { it.key() } + "none"
                 args.size == 2 && args[0].equals("home", true) -> plugin.claims().of(sender.uniqueId).map { it.name }
                 args.size == 3 && args[0].equals("trust", true) -> Trust.entries.map { it.key() }
                 else -> emptyList()

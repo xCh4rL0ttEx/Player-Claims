@@ -105,7 +105,10 @@ internal class Corners(private val plugin: PlayerClaims) : Listener {
             return false
         }
         val claim = resizing ?: Claim(claims.nextId(), owner, player.name, world, ClaimRules.freeName(claims, owner), area)
-            .also { it.flags.addAll(plugin.settings().newClaims()) }
+            .also {
+                it.flags.addAll(plugin.settings().newClaims())
+                it.team = plugin.settings().newTeam()
+            }
         if (resizing == null) claims.add(claim) else claims.resize(claim, area)
         plugin.save()
         plugin.outlines().show(player, claim)

@@ -26,13 +26,16 @@ final class ClaimStore {
         this.log = log;
     }
 
-    /** False if there are claims but they couldn't be read, so nothing should be saved over them. */
-    boolean load(ClaimMap claims) {
+    /**
+     * False if there are claims but they couldn't be read, so nothing should be saved over them.
+     * Claims from before 0.2.0 get newTeam for their team.
+     */
+    boolean load(ClaimMap claims, Trust newTeam) {
         claims.clear();
         if (!Files.exists(file) && !Files.exists(backup)) return true;
-        if (read(file, claims)) return true;
+        if (read(file, claims, newTeam)) return true;
         log.warning("Couldn't read claims.yml, trying claims-backup.yml");
-        if (!read(backup, claims)) return false;
+        if (!read(backup, claims, newTeam)) return false;
         // out of the way, so it doesn't replace the good backup
         if (Files.exists(file)) {
             try {
@@ -45,7 +48,7 @@ final class ClaimStore {
         return true;
     }
 
-    private boolean read(Path from, ClaimMap claims) {
+    private boolean read(Path from, ClaimMap claims, Trust newTeam) {
         if (!Files.exists(from)) return false;
         YamlConfiguration yaml = new YamlConfiguration();
         try {
@@ -62,7 +65,7 @@ final class ClaimStore {
             ConfigurationSection s = all.getConfigurationSection(key);
             if (s == null) continue;
             try {
-                claims.add(readClaim(Integer.parseInt(key), s));
+                claims.add(readClaim(Integer.parseInt(key), s, newTeam));
             } catch (IllegalArgumentException | NullPointerException e) {
                 log.warning("Skipped claim " + key + ", it's missing something: " + e.getMessage());
             }
@@ -70,10 +73,11 @@ final class ClaimStore {
         return true;
     }
 
-    private static Claim readClaim(int id, ConfigurationSection s) {
+    private static Claim readClaim(int id, ConfigurationSection s, Trust newTeam) {
         Claim claim = new Claim(id, UUID.fromString(s.getString("owner")), s.getString("owner-name", "Unknown"),
                 s.getString("world"), s.getString("name", "claim-" + id),
                 Area.between(s.getInt("x1"), s.getInt("z1"), s.getInt("x2"), s.getInt("z2")));
+        claim.team = s.contains("team") ? Trust.read(s.getString("team")) : newTeam;
         for (Flag flag : Flag.values()) {
             if (s.getBoolean("allow." + flag.key())) claim.flags.add(flag);
         }
@@ -101,6 +105,7 @@ final class ClaimStore {
             s.set("z1", claim.area.minZ());
             s.set("x2", claim.area.maxX());
             s.set("z2", claim.area.maxZ());
+            s.set("team", claim.team == null ? "none" : claim.team.key());
             for (Flag flag : Flag.values()) s.set("allow." + flag.key(), claim.on(flag));
             claim.friends.forEach((id, friend) -> {
                 s.set("trusted." + id + ".name", friend.name());

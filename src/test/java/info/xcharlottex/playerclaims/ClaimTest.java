@@ -150,4 +150,25 @@ class ClaimTest {
         assertEquals("claim-2", ClaimRules.freeName(claims, SAM));
         assertEquals("claim-1", ClaimRules.freeName(claims, ALEX));
     }
+
+    @Test
+    void teamsGetWhatTheOwnerPicked() {
+        Claim claim = claim(1, SAM, new Area(0, 0, 10, 10));
+        assertFalse(claim.allowsTeam(Trust.USE));
+        claim.team = Trust.WORK;
+        assertTrue(claim.allowsTeam(Trust.USE));
+        assertTrue(claim.allowsTeam(Trust.WORK));
+        assertFalse(claim.allowsTeam(Trust.CHESTS));
+        assertFalse(claim.allowsTeam(Trust.BUILD));
+        // being in the team is checked separately
+        assertFalse(claim.allows(ALEX, Trust.USE));
+    }
+
+    @Test
+    void visitorsCantUseFurnaces() {
+        Claim claim = claim(1, SAM, new Area(0, 0, 10, 10));
+        claim.toggle(Flag.VISITORS);
+        assertTrue(claim.allows(ALEX, Trust.USE));
+        assertFalse(claim.allows(ALEX, Trust.WORK));
+    }
 }

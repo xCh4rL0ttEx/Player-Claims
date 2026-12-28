@@ -15,10 +15,12 @@ final class Handling {
             Material.CRAFTING_TABLE, Material.ENDER_CHEST, Material.ENCHANTING_TABLE, Material.STONECUTTER,
             Material.GRINDSTONE, Material.LOOM, Material.CARTOGRAPHY_TABLE, Material.SMITHING_TABLE);
 
+    private static final Set<Material> WORKSHOP = EnumSet.of(
+            Material.FURNACE, Material.BLAST_FURNACE, Material.SMOKER, Material.BREWING_STAND);
+
     private static final Set<Material> STORAGE = EnumSet.of(
-            Material.CHEST, Material.TRAPPED_CHEST, Material.BARREL, Material.FURNACE, Material.BLAST_FURNACE,
-            Material.SMOKER, Material.HOPPER, Material.DISPENSER, Material.DROPPER, Material.CRAFTER,
-            Material.BREWING_STAND, Material.LECTERN, Material.JUKEBOX, Material.CHISELED_BOOKSHELF,
+            Material.CHEST, Material.TRAPPED_CHEST, Material.BARREL, Material.HOPPER, Material.DISPENSER, Material.DROPPER, Material.CRAFTER,
+            Material.LECTERN, Material.JUKEBOX, Material.CHISELED_BOOKSHELF,
             Material.DECORATED_POT, Material.COMPOSTER, Material.BEEHIVE, Material.BEE_NEST,
             Material.SWEET_BERRY_BUSH, Material.CAVE_VINES, Material.CAVE_VINES_PLANT);
 
@@ -43,6 +45,7 @@ final class Handling {
         if (Tag.DOORS.isTagged(type) || Tag.TRAPDOORS.isTagged(type) || Tag.FENCE_GATES.isTagged(type)
                 || Tag.BUTTONS.isTagged(type) || Tag.BEDS.isTagged(type)
                 || type == Material.LEVER || type == Material.BELL) return Trust.USE;
+        if (WORKSHOP.contains(type) || Tag.ANVIL.isTagged(type)) return Trust.WORK;
         if (STORAGE.contains(type) || Tag.SHULKER_BOXES.isTagged(type) || Tag.COPPER_CHESTS.isTagged(type)
                 || Tag.WOODEN_SHELVES.isTagged(type)) return Trust.CHESTS;
         return type.isInteractable() ? Trust.BUILD : null;

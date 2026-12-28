@@ -5,6 +5,7 @@ import java.util.Locale;
 /** What someone can do in a claim. Each one includes the ones before it. */
 enum Trust {
     USE("doors and buttons"),
+    WORK("doors, crafting and furnaces"),
     CHESTS("doors, chests and animals"),
     BUILD("everything, including building");
 
